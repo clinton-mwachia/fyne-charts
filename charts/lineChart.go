@@ -114,7 +114,7 @@ func (l *LineChart) UpdateData(points []LinePoint) {
 
 	// Max Y label
 	maxLabel := widget.NewLabel(fmt.Sprintf("%.0f", maxVal))
-	maxLabel.Move(fyne.NewPos(5, l.padding-10))
+	maxLabel.Move(fyne.NewPos(5, l.padding-30))
 	content.Add(maxLabel)
 
 	// Zero label
