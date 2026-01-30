@@ -14,6 +14,7 @@ func main() {
 	//  tabs
 	tabs := container.NewAppTabs(
 		container.NewTabItem("BarGraph", usage.BarChart()),
+		container.NewTabItem("Line Chart", usage.LineChart()),
 	)
 
 	// tab position
