@@ -4,22 +4,22 @@ import (
 	"fyne.io/fyne/v2"
 	"fyne.io/fyne/v2/app"
 	"fyne.io/fyne/v2/container"
-	"fyne.io/fyne/v2/widget"
+	"github.com/clinton-mwachia/fyne-charts/usage"
 )
 
 func main() {
 	myApp := app.New()
-	myWindow := myApp.NewWindow("Fyne Graphs & Charts")
+	window := myApp.NewWindow("Fyne Graphs & Charts")
 
 	//  tabs
 	tabs := container.NewAppTabs(
-		container.NewTabItem("BarGraph", widget.NewLabel("Welcome to Bar Graph")),
+		container.NewTabItem("BarGraph", usage.BarChart()),
 	)
 
 	// tab position
 	tabs.SetTabLocation(container.TabLocationTop)
 
-	myWindow.SetContent(tabs)
-	myWindow.Resize(fyne.NewSize(600, 600))
-	myWindow.ShowAndRun()
+	window.SetContent(tabs)
+	window.Resize(fyne.NewSize(600, 400))
+	window.ShowAndRun()
 }
