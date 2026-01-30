@@ -100,7 +100,7 @@ func (l *LineChart) UpdateData(points []LinePoint) {
 
 		// Value label
 		valLabel := widget.NewLabel(fmt.Sprintf("%.0f", p.Value))
-		valLabel.Move(fyne.NewPos(x-10, y-20))
+		valLabel.Move(fyne.NewPos(x-10, y-30))
 		content.Add(valLabel)
 
 		// X label
