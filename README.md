@@ -17,6 +17,7 @@ This repository provides ready-to-use charts for desktop applications, focused o
 ## 📈 Available Charts
 
 * ✔ Bar Chart
+* ✔ Line Chart
 
 > More chart types will be added progressively.
 
@@ -28,9 +29,12 @@ This repository provides ready-to-use charts for desktop applications, focused o
 ├── main.go
 ├── go.mod
 ├── LICENSE
-├── README.md     
+├── README.md  
+└── charts/ # the graphs functions
+└── usage/ # usage examples for the graphs   
 └── charts/        
-    └── barchart.go
+    └── barChart.go
+    └── lineChart.go
 ```
 
 ---
