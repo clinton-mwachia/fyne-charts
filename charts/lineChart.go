@@ -25,7 +25,12 @@ type LineChart struct {
 }
 
 func NewLineChart(width, height float32, lineColor color.Color) *LineChart {
-	bg := canvas.NewRectangle(color.Transparent)
+	// Create main container with border
+	bg := canvas.NewRectangle(color.Gray{0x99})
+	bg.StrokeWidth = 2
+	bg.StrokeColor = color.Gray{0x99}
+	bg.FillColor = color.Transparent
+
 	content := container.NewWithoutLayout()
 
 	main := container.NewStack(bg, content)
