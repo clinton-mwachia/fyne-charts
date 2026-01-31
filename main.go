@@ -21,6 +21,6 @@ func main() {
 	tabs.SetTabLocation(container.TabLocationTop)
 
 	window.SetContent(tabs)
-	window.Resize(fyne.NewSize(600, 400))
+	window.Resize(fyne.NewSize(400, 300))
 	window.ShowAndRun()
 }
