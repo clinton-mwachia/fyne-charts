@@ -44,21 +44,21 @@ func NewBarChart(maxHeight, barWidth, spacing float32) *BarChart {
 	}
 }
 
-func (b *BarChart) UpdateData(data map[string]DataPoint) {
+func (b *BarChart) UpdateData(data []BarChartItem) {
 	// Get the inner HBox container
 	innerContainer := b.container.Objects[1].(*fyne.Container).Objects[0].(*fyne.Container)
 	innerContainer.Objects = nil
 
 	var totalCount int64
 	for _, v := range data {
-		totalCount += v.Count
+		totalCount += v.Value
 	}
 	if totalCount == 0 {
 		totalCount = 1
 	}
 
-	for label, value := range data {
-		height := b.maxHeight * (float32(value.Count) / float32(totalCount))
+	for _, value := range data {
+		height := b.maxHeight * (float32(value.Value) / float32(totalCount))
 
 		bar := canvas.NewRectangle(value.Color)
 		bar.SetMinSize(fyne.NewSize(b.barWidth, height))
@@ -66,7 +66,7 @@ func (b *BarChart) UpdateData(data map[string]DataPoint) {
 		spacer := canvas.NewRectangle(color.Transparent)
 		spacer.SetMinSize(fyne.NewSize(b.barWidth, b.maxHeight-height))
 
-		valueLabel := widget.NewLabel(helpers.FormatValue(value.Count))
+		valueLabel := widget.NewLabel(helpers.FormatValue(value.Value))
 		valueLabel.Alignment = fyne.TextAlignCenter
 
 		barContainer := container.NewVBox(
@@ -75,7 +75,7 @@ func (b *BarChart) UpdateData(data map[string]DataPoint) {
 			bar,
 		)
 
-		labelWidget := widget.NewLabel(label)
+		labelWidget := widget.NewLabel(value.Label)
 
 		barSection := container.NewVBox(
 			barContainer,
