@@ -16,6 +16,7 @@ func main() {
 		container.NewTabItem("BarGraph", usage.BarChart()),
 		container.NewTabItem("Grouped BarGraph", usage.GroupedBarChart()),
 		container.NewTabItem("Line Chart", usage.LineChart()),
+		container.NewTabItem("Grouped Line Chart", usage.GroupedLineChart()),
 	)
 
 	// tab position
