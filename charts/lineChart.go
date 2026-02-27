@@ -6,44 +6,8 @@ import (
 
 	"fyne.io/fyne/v2"
 	"fyne.io/fyne/v2/canvas"
-	"fyne.io/fyne/v2/container"
 	"fyne.io/fyne/v2/widget"
 )
-
-type LinePoint struct {
-	Value float64
-	Label string
-}
-
-type LineChart struct {
-	container *fyne.Container
-	width     float32
-	height    float32
-	lineColor color.Color
-	pointSize float32
-	padding   float32
-}
-
-func NewLineChart(width, height float32, lineColor color.Color) *LineChart {
-	// Create main container with border
-	bg := canvas.NewRectangle(color.Gray{0x99})
-	bg.StrokeWidth = 2
-	bg.StrokeColor = color.Gray{0x99}
-	bg.FillColor = color.Transparent
-
-	content := container.NewWithoutLayout()
-
-	main := container.NewStack(bg, content)
-
-	return &LineChart{
-		container: main,
-		width:     width,
-		height:    height,
-		lineColor: lineColor,
-		pointSize: 6,
-		padding:   40,
-	}
-}
 
 func (l *LineChart) UpdateData(points []LinePoint) {
 	content := l.container.Objects[1].(*fyne.Container)
