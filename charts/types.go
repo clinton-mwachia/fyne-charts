@@ -15,6 +15,26 @@ type BarChart struct {
 	spacing   float32
 }
 
+type LinePoint struct {
+	Value float64
+	Label string
+}
+
+type LineChart struct {
+	container *fyne.Container
+	width     float32
+	height    float32
+	lineColor color.Color
+	pointSize float32
+	padding   float32
+}
+
+type LineSeries struct {
+	Name   string
+	Color  color.Color
+	Points []LinePoint
+}
+
 func NewBarChart(maxHeight, barWidth, spacing float32) *BarChart {
 	// Create main container with border
 	mainBorder := canvas.NewRectangle(color.Gray{0x99})
@@ -32,5 +52,26 @@ func NewBarChart(maxHeight, barWidth, spacing float32) *BarChart {
 		maxHeight: maxHeight,
 		barWidth:  barWidth,
 		spacing:   spacing,
+	}
+}
+
+func NewLineChart(width, height float32, lineColor color.Color) *LineChart {
+	// Create main container with border
+	bg := canvas.NewRectangle(color.Gray{0x99})
+	bg.StrokeWidth = 2
+	bg.StrokeColor = color.Gray{0x99}
+	bg.FillColor = color.Transparent
+
+	content := container.NewWithoutLayout()
+
+	main := container.NewStack(bg, content)
+
+	return &LineChart{
+		container: main,
+		width:     width,
+		height:    height,
+		lineColor: lineColor,
+		pointSize: 6,
+		padding:   40,
 	}
 }
