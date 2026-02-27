@@ -17,7 +17,9 @@ This repository provides ready-to-use charts for desktop applications, focused o
 ## 📈 Available Charts
 
 * ✔ Bar Chart
+* ✔ Grouped Bar Chart
 * ✔ Line Chart
+* ✔ Grouped Line Chart
 
 > More chart types will be added progressively.
 
