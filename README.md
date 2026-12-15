@@ -145,6 +145,14 @@ Run the interactive showcase app containing all four chart types:
 go run ./examples
 ```
 
+🧪 Tests
+
+Run the tests with
+
+```bash
+go test
+```
+
 🤝 Contributing
 
 Contributions are welcome!

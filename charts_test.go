@@ -1,0 +1,85 @@
+package fynecharts
+
+import (
+	"testing"
+
+	"fyne.io/fyne/v2/test"
+)
+
+func TestBarChartRender(t *testing.T) {
+	test.NewApp()
+	bc := NewBarChart(150, 30, 8)
+	bc.UpdateData([]BarPoint{{Label: "A", Count: 10}, {Label: "B", Count: 25}})
+	if len(bc.innerContainer.Objects) != 2 {
+		t.Fatalf("expected 2 bars, got %d", len(bc.innerContainer.Objects))
+	}
+}
+
+func TestLineChartRender(t *testing.T) {
+	test.NewApp()
+	lc := NewLineChart(400, 250, nil)
+	lc.UpdateSeries([]LineSeries{{Name: "S1", Points: []LinePoint{{Value: 5, Label: "P1"}}}})
+	if len(lc.content.Objects) == 0 {
+		t.Fatal("expected rendered canvas objects")
+	}
+}
+
+func TestGroupedBarChartRender(t *testing.T) {
+	test.NewApp()
+
+	bc := NewBarChart(200, 25, 10)
+	groups := []BarGroup{
+		{
+			Category: "Q1",
+			Bars: []BarPoint{
+				{Label: "Income", Count: 100},
+				{Label: "Expense", Count: 60},
+			},
+		},
+		{
+			Category: "Q2",
+			Bars: []BarPoint{
+				{Label: "Income", Count: 150},
+				{Label: "Expense", Count: 80},
+			},
+		},
+	}
+
+	bc.UpdateGroupedData(groups)
+
+	if len(bc.innerContainer.Objects) != 2 {
+		t.Fatalf("expected 2 category groups, got %d", len(bc.innerContainer.Objects))
+	}
+}
+
+func TestGroupedLineChartRender(t *testing.T) {
+	test.NewApp()
+
+	lc := NewLineChart(500, 300, nil)
+	series := []LineSeries{
+		{
+			Name: "Series A",
+			Points: []LinePoint{
+				{Value: 10, Label: "Jan"},
+				{Value: 40, Label: "Feb"},
+			},
+		},
+		{
+			Name: "Series B",
+			Points: []LinePoint{
+				{Value: 25, Label: "Jan"},
+				{Value: 65, Label: "Feb"},
+			},
+		},
+	}
+
+	lc.UpdateSeries(series)
+
+	if len(lc.content.Objects) == 0 {
+		t.Fatal("expected rendered canvas objects for grouped line chart")
+	}
+
+	if lc.MinSize().Width != 500 || lc.MinSize().Height != 300 {
+		t.Fatalf("unexpected MinSize: got %v, want 500x300", lc.MinSize())
+	}
+}
