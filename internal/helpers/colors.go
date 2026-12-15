@@ -5,7 +5,6 @@ import (
 	"math"
 )
 
-// GenerateDistinctColors returns n visually distinct colors
 func GenerateDistinctColors(n int) []color.RGBA {
 	colors := make([]color.RGBA, n)
 	for i := range n {

@@ -4,7 +4,6 @@ import (
 	"fyne.io/fyne/v2"
 	"fyne.io/fyne/v2/app"
 	"fyne.io/fyne/v2/container"
-	"github.com/clinton-mwachia/fyne-charts/usage"
 )
 
 func main() {
@@ -13,10 +12,10 @@ func main() {
 
 	//  tabs
 	tabs := container.NewAppTabs(
-		container.NewTabItem("BarGraph", usage.BarChart()),
-		container.NewTabItem("Grouped BarGraph", usage.GroupedBarChart()),
-		container.NewTabItem("Line Chart", usage.LineChart()),
-		container.NewTabItem("Grouped Line Chart", usage.GroupedLineChart()),
+		container.NewTabItem("BarGraph", BarChart()),
+		container.NewTabItem("Grouped BarGraph", GroupedBarChart()),
+		container.NewTabItem("Line Chart", LineChart()),
+		container.NewTabItem("Grouped Line Chart", GroupedLineChart()),
 	)
 
 	// tab position
