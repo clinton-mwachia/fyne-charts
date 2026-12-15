@@ -190,5 +190,5 @@ MIT License – free to use in personal and commercial projects.
 
 👨‍💻 Author
 
-Developed by Clinton Moshe
+Developed by **Clinton Moshe**
 Built with ❤️ using Go and Fyne
