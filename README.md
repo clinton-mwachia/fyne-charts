@@ -153,6 +153,17 @@ Run the tests with
 go test
 ```
 
+Set Tags
+
+Run the tests with
+
+```bash
+git add .
+git commit -m "Release v0.1.0: refactor into root fynecharts library"
+git tag v0.1.0
+git push origin main --tags
+```
+
 🤝 Contributing
 
 Contributions are welcome!
