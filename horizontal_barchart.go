@@ -3,6 +3,7 @@ package fynecharts
 import (
 	"fmt"
 	"image/color"
+	"strings"
 
 	"github.com/clinton-mwachia/fyne-charts/internal/helpers"
 
@@ -110,6 +111,9 @@ func (h *HorizontalBarChart) UpdateData(data []BarPoint) {
 			pct := (float64(item.Count) / float64(totalCount)) * 100
 			if h.ValueFormatter != nil {
 				labelStr = h.ValueFormatter(pct)
+				if !strings.HasSuffix(labelStr, "%") {
+					labelStr += "%"
+				}
 			} else {
 				labelStr = fmt.Sprintf("%.1f%%", pct)
 			}

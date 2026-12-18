@@ -17,9 +17,9 @@ This library provides native chart components for desktop and cross-platform app
 | :--------------------------------: | :------------------------------------: |
 | ![Pie Chart](assets/pie-chart.png) | ![Donut Chart](assets/donut-chart.png) |
 
-|                     Horizontal Bar Chart                      |
-| :-----------------------------------------------------------: |
-| ![Horizontal Bar Chart Chart](assets/horizontal-barchart.png) |
+|                     Horizontal Bar Chart                      |                        Percentage Horizontal Chart                         |
+| :-----------------------------------------------------------: | :------------------------------------------------------------------------: |
+| ![Horizontal Bar Chart Chart](assets/horizontal-barchart.png) | ![Percentage Horizontal Chart ](assets/percentage-horizontal-barchart.png) |
 
 ## ✨ Features
 
