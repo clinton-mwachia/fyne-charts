@@ -3,6 +3,20 @@
 A lightweight collection of reusable chart widgets built with **Go** and the **Fyne UI toolkit**.  
 This library provides native chart components for desktop and cross-platform applications, focused on simplicity, theme awareness, and easy integration.
 
+## 🖼️ Screenshots
+
+|             Bar Chart              |                 Grouped Bar Chart                  |
+| :--------------------------------: | :------------------------------------------------: |
+| ![Bar Chart](assets/bar-chart.png) | ![Grouped Bar Chart](assets/grouped-bar-chart.png) |
+
+|              Line Chart              |                  Grouped Line Chart                  |
+| :----------------------------------: | :--------------------------------------------------: |
+| ![Line Chart](assets/line-chart.png) | ![Grouped Line Chart](assets/grouped-line-chart.png) |
+
+|             Pie Chart              |              Donut Chart               |
+| :--------------------------------: | :------------------------------------: |
+| ![Pie Chart](assets/pie-chart.png) | ![Donut Chart](assets/donut-chart.png) |
+
 ## ✨ Features
 
 - ✅ Built with **Go + Fyne**.

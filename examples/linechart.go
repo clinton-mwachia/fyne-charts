@@ -22,7 +22,7 @@ func LineChart() *fyne.Container {
 	lineChart := fynecharts.NewLineChart("Line Chart", 600, 350, color.RGBA{65, 105, 225, 255})
 	lineChart.UpdateData(points)
 
-	return container.NewGridWithColumns(1,
+	return container.NewGridWithColumns(2,
 		widget.NewCard("Monthly Trend", "", lineChart),
 	)
 }

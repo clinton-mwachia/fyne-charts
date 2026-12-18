@@ -40,7 +40,7 @@ func GroupedLineChart() *fyne.Container {
 	lineChart := fynecharts.NewLineChart("Grouped Line Chart", 600, 350, nil)
 	lineChart.UpdateSeries(series)
 
-	return container.NewGridWithColumns(1,
+	return container.NewGridWithColumns(2,
 		widget.NewCard("Subjects Performance", "Custom colors per category", lineChart),
 	)
 }
