@@ -35,14 +35,14 @@ type LinePoint struct {
 	Label string
 }
 
-// LineSeries represents a named dataset for LineChart and GroupedLineChart.
+// LineSeries
 type LineSeries struct {
 	Name   string
 	Color  color.Color
 	Points []LinePoint
 }
 
-// LineChart displays a single-series line plot.
+// LineChart
 type LineChart struct {
 	widget.BaseWidget
 
@@ -59,21 +59,19 @@ type LineChart struct {
 	content    *fyne.Container
 }
 
-// BarGroup represents a named category containing multiple grouped bars.
+// bar graph
 type BarGroup struct {
 	Category string
 	Bars     []BarPoint
 }
 
 // pie chart
-// PieSlice represents a single wedge in a PieChart.
 type PieSlice struct {
 	Label string
 	Value float64
 	Color color.Color
 }
 
-// PieChart renders a proportional pie chart with a legend as a Fyne widget.
 type PieChart struct {
 	widget.BaseWidget
 
@@ -84,6 +82,23 @@ type PieChart struct {
 
 	titleLabel *widget.Label
 	container  *fyne.Container
+	pieHolder  *fyne.Container
+	legendBox  *fyne.Container
+}
+
+// donut chart
+type DonutChart struct {
+	widget.BaseWidget
+
+	Title            string
+	Diameter         float32
+	InnerRadiusRatio float32
+	CenterText       string
+	ShowPercent      bool
+	ValueFormatter   ValueFormatter
+
+	container  *fyne.Container
+	titleLabel *widget.Label
 	pieHolder  *fyne.Container
 	legendBox  *fyne.Container
 }

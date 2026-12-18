@@ -107,3 +107,24 @@ func TestPieChartRender(t *testing.T) {
 		t.Fatalf("expected 4 legend items, got %d", len(pc.legendBox.Objects))
 	}
 }
+
+func TestDonutChartRender(t *testing.T) {
+	test.NewApp()
+
+	dc := NewDonutChart("Budget Ring", 220)
+	dc.UpdateData([]PieSlice{
+		{Label: "Rent", Value: 500},
+		{Label: "Food", Value: 300},
+		{Label: "Savings", Value: 200},
+	})
+
+	if dc.titleLabel.Text != "Budget Ring" || !dc.titleLabel.Visible() {
+		t.Fatalf("expected visible title 'Budget Ring', got %q", dc.titleLabel.Text)
+	}
+	if len(dc.pieHolder.Objects) == 0 {
+		t.Fatal("expected rendered donut ring objects")
+	}
+	if len(dc.legendBox.Objects) != 3 {
+		t.Fatalf("expected 3 legend items, got %d", len(dc.legendBox.Objects))
+	}
+}

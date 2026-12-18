@@ -17,6 +17,7 @@ func main() {
 		container.NewTabItem("Line Chart", LineChart()),
 		container.NewTabItem("Grouped Line Chart", GroupedLineChart()),
 		container.NewTabItem("Pie Chart", PieChart()),
+		container.NewTabItem("Donut Chart", DonutChart()),
 	)
 
 	// tab position
