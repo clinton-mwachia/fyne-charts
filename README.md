@@ -16,11 +16,12 @@ This library provides native chart components for desktop and cross-platform app
 
 ## 📈 Available Charts
 
-- ✔ **Bar Chart** (`NewBarChart` + `BarPoint`)
-- ✔ **Grouped Bar Chart** (`NewBarChart` + `BarGroup`)
-- ✔ **Line Chart** (`NewLineChart` + `LinePoint`)
-- ✔ **Grouped Line Chart** (`NewLineChart` + `LineSeries`)
-- ✔ **Pie Chart** (`NewPieChart` + `PieSlice`)
+- ✔ **Bar Chart**
+- ✔ **Grouped Bar Chart**
+- ✔ **Line Chart**
+- ✔ **Grouped Line Chart**
+- ✔ **Pie Chart**
+- ✔ **Donut Chart**
 
 > More chart types will be added progressively.
 
