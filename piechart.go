@@ -15,7 +15,7 @@ import (
 )
 
 // NewPieChart creates and initializes a new PieChart widget.
-func NewPieChart(diameter float32) *PieChart {
+func NewPieChart(title string, diameter float32) *PieChart {
 	if diameter <= 0 {
 		diameter = 240
 	}
@@ -23,6 +23,11 @@ func NewPieChart(diameter float32) *PieChart {
 	mainBorder := canvas.NewRectangle(color.Transparent)
 	mainBorder.StrokeWidth = 2
 	mainBorder.StrokeColor = color.Gray{0x99}
+
+	titleLabel := widget.NewLabelWithStyle(title, fyne.TextAlignCenter, fyne.TextStyle{Bold: true})
+	if title == "" {
+		titleLabel.Hide()
+	}
 
 	pieHolder := container.NewWithoutLayout()
 	pieHolder.Resize(fyne.NewSize(diameter, diameter))
@@ -33,12 +38,16 @@ func NewPieChart(diameter float32) *PieChart {
 		container.NewCenter(container.NewGridWrap(fyne.NewSize(diameter, diameter), pieHolder)),
 		container.NewPadded(container.NewCenter(legendBox)),
 	)
-	main := container.NewStack(mainBorder, container.NewPadded(body))
+
+	content := container.NewBorder(titleLabel, nil, nil, nil, body)
+	main := container.NewStack(mainBorder, container.NewPadded(content))
 
 	p := &PieChart{
+		Title:       title,
 		Diameter:    diameter,
 		ShowPercent: true,
 		container:   main,
+		titleLabel:  titleLabel,
 		pieHolder:   pieHolder,
 		legendBox:   legendBox,
 	}
@@ -50,6 +59,13 @@ func NewPieChart(diameter float32) *PieChart {
 func (p *PieChart) UpdateData(slices []PieSlice) {
 	p.pieHolder.Objects = nil
 	p.legendBox.Objects = nil
+
+	if p.Title != "" {
+		p.titleLabel.SetText(p.Title)
+		p.titleLabel.Show()
+	} else {
+		p.titleLabel.Hide()
+	}
 
 	var total float64
 	for _, s := range slices {

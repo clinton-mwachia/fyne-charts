@@ -12,6 +12,7 @@ import (
 )
 
 func (l *LineChart) UpdateSeries(series []LineSeries) {
+	l.syncTitle()
 	l.content.Objects = nil
 
 	if len(series) == 0 || len(series[0].Points) == 0 {

@@ -19,7 +19,7 @@ func LineChart() *fyne.Container {
 		{Value: 95, Label: "Jun"},
 	}
 
-	lineChart := fynecharts.NewLineChart(600, 350, color.RGBA{65, 105, 225, 255})
+	lineChart := fynecharts.NewLineChart("Line Chart", 600, 350, color.RGBA{65, 105, 225, 255})
 	lineChart.UpdateData(points)
 
 	return container.NewGridWithColumns(1,

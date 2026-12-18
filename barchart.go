@@ -12,20 +12,28 @@ import (
 	"github.com/clinton-mwachia/fyne-charts/internal/helpers"
 )
 
-func NewBarChart(maxHeight, barWidth, spacing float32) *BarChart {
+// NewBarChart creates a new BarChart widget.
+func NewBarChart(title string, maxHeight, barWidth, spacing float32) *BarChart {
 	mainBorder := canvas.NewRectangle(color.Transparent)
 	mainBorder.StrokeWidth = 2
 	mainBorder.StrokeColor = color.Gray{0x99}
 
+	titleLabel := widget.NewLabelWithStyle(title, fyne.TextAlignCenter, fyne.TextStyle{Bold: true})
+	if title == "" {
+		titleLabel.Hide()
+	}
+
 	inner := container.NewHBox()
-	padded := container.NewPadded(inner)
-	main := container.NewStack(mainBorder, padded)
+	body := container.NewBorder(titleLabel, nil, nil, nil, container.NewCenter(inner))
+	main := container.NewStack(mainBorder, container.NewPadded(body))
 
 	b := &BarChart{
+		Title:          title,
 		MaxHeight:      maxHeight,
 		BarWidth:       barWidth,
 		Spacing:        spacing,
 		container:      main,
+		titleLabel:     titleLabel,
 		innerContainer: inner,
 	}
 	b.ExtendBaseWidget(b)
@@ -33,6 +41,8 @@ func NewBarChart(maxHeight, barWidth, spacing float32) *BarChart {
 }
 
 func (b *BarChart) UpdateData(data []BarPoint) {
+	b.syncTitle()
+
 	b.innerContainer.Objects = nil
 
 	var totalCount int64
@@ -82,4 +92,16 @@ func (b *BarChart) UpdateData(data []BarPoint) {
 
 func (b *BarChart) CreateRenderer() fyne.WidgetRenderer {
 	return widget.NewSimpleRenderer(b.container)
+}
+
+func (b *BarChart) syncTitle() {
+	if b.titleLabel == nil {
+		return
+	}
+	if b.Title != "" {
+		b.titleLabel.SetText(b.Title)
+		b.titleLabel.Show()
+	} else {
+		b.titleLabel.Hide()
+	}
 }

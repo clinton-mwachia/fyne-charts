@@ -8,7 +8,7 @@ import (
 
 func TestBarChartRender(t *testing.T) {
 	test.NewApp()
-	bc := NewBarChart(150, 30, 8)
+	bc := NewBarChart("Bar chart", 150, 30, 8)
 	bc.UpdateData([]BarPoint{{Label: "A", Count: 10}, {Label: "B", Count: 25}})
 	if len(bc.innerContainer.Objects) != 2 {
 		t.Fatalf("expected 2 bars, got %d", len(bc.innerContainer.Objects))
@@ -17,7 +17,7 @@ func TestBarChartRender(t *testing.T) {
 
 func TestLineChartRender(t *testing.T) {
 	test.NewApp()
-	lc := NewLineChart(400, 250, nil)
+	lc := NewLineChart("Line chart", 400, 250, nil)
 	lc.UpdateSeries([]LineSeries{{Name: "S1", Points: []LinePoint{{Value: 5, Label: "P1"}}}})
 	if len(lc.content.Objects) == 0 {
 		t.Fatal("expected rendered canvas objects")
@@ -27,7 +27,7 @@ func TestLineChartRender(t *testing.T) {
 func TestGroupedBarChartRender(t *testing.T) {
 	test.NewApp()
 
-	bc := NewBarChart(200, 25, 10)
+	bc := NewBarChart("Grouped bar chart", 200, 25, 10)
 	groups := []BarGroup{
 		{
 			Category: "Q1",
@@ -55,7 +55,7 @@ func TestGroupedBarChartRender(t *testing.T) {
 func TestGroupedLineChartRender(t *testing.T) {
 	test.NewApp()
 
-	lc := NewLineChart(500, 300, nil)
+	lc := NewLineChart("Grouped line chart", 500, 300, nil)
 	series := []LineSeries{
 		{
 			Name: "Series A",
@@ -81,5 +81,29 @@ func TestGroupedLineChartRender(t *testing.T) {
 
 	if lc.MinSize().Width != 500 || lc.MinSize().Height != 300 {
 		t.Fatalf("unexpected MinSize: got %v, want 500x300", lc.MinSize())
+	}
+}
+
+func TestPieChartRender(t *testing.T) {
+	test.NewApp()
+
+	pc := NewPieChart("Monthly Expenses", 220)
+	pc.UpdateData([]PieSlice{
+		{Label: "Rent", Value: 450},
+		{Label: "Food", Value: 250},
+		{Label: "Transport", Value: 120},
+		{Label: "Savings", Value: 180},
+	})
+
+	if pc.titleLabel.Text != "Monthly Expenses" || !pc.titleLabel.Visible() {
+		t.Fatalf("expected visible title 'Monthly Expenses', got %q (visible=%v)", pc.titleLabel.Text, pc.titleLabel.Visible())
+	}
+
+	if len(pc.pieHolder.Objects) == 0 {
+		t.Fatal("expected rendered pie raster, dividers, and slice labels")
+	}
+
+	if len(pc.legendBox.Objects) != 4 {
+		t.Fatalf("expected 4 legend items, got %d", len(pc.legendBox.Objects))
 	}
 }

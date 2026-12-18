@@ -47,10 +47,10 @@ func BarChart() *fyne.Container {
 	}
 
 	// Create and populate charts
-	barChart := fynecharts.NewBarChart(200, 40, 10)
+	barChart := fynecharts.NewBarChart("Bar Chart", 200, 40, 10)
 	barChart.UpdateData(subjects)
 
-	barChart2 := fynecharts.NewBarChart(200, 40, 10)
+	barChart2 := fynecharts.NewBarChart("Bar Chart 2", 200, 40, 10)
 	barChart2.UpdateData(fruits)
 
 	// Pass barChart and barChart2 directly as Fyne widgets

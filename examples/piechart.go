@@ -15,10 +15,10 @@ func PieChart() *fyne.Container {
 		{Label: "Savings", Value: 180},
 	}
 
-	pie := fynecharts.NewPieChart(220)
+	pie := fynecharts.NewPieChart("Monthly Expenses", 220)
 	pie.UpdateData(expenses)
 
-	return container.NewGridWithColumns(1,
+	return container.NewGridWithColumns(2,
 		widget.NewCard("Monthly Breakdown", "Auto-generated slice colors & percentages", pie),
 	)
 }

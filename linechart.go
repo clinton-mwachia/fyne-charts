@@ -11,28 +11,38 @@ import (
 	"fyne.io/fyne/v2/widget"
 )
 
-func NewLineChart(width, height float32, lineColor color.Color) *LineChart {
+func NewLineChart(title string, width, height float32, lineColor color.Color) *LineChart {
 	bg := canvas.NewRectangle(color.Transparent)
 	bg.StrokeWidth = 2
 	bg.StrokeColor = color.Gray{0x99}
 
+	titleLabel := widget.NewLabelWithStyle(title, fyne.TextAlignCenter, fyne.TextStyle{Bold: true})
+	if title == "" {
+		titleLabel.Hide()
+	}
+
 	content := container.NewWithoutLayout()
-	main := container.NewStack(bg, content)
+	wrappedContent := container.NewGridWrap(fyne.NewSize(width, height), content)
+	body := container.NewBorder(titleLabel, nil, nil, nil, wrappedContent)
+	main := container.NewStack(bg, container.NewPadded(body))
 
 	l := &LineChart{
-		Width:     width,
-		Height:    height,
-		LineColor: lineColor,
-		PointSize: 6,
-		Padding:   40,
-		container: main,
-		content:   content,
+		Title:      title,
+		Width:      width,
+		Height:     height,
+		LineColor:  lineColor,
+		PointSize:  6,
+		Padding:    40,
+		container:  main,
+		titleLabel: titleLabel,
+		content:    content,
 	}
 	l.ExtendBaseWidget(l)
 	return l
 }
 
 func (l *LineChart) UpdateData(points []LinePoint) {
+	l.syncTitle()
 	l.content.Objects = nil
 
 	if len(points) < 2 {
@@ -135,4 +145,16 @@ func (l *LineChart) UpdateData(points []LinePoint) {
 
 func (l *LineChart) Container() *fyne.Container {
 	return l.container
+}
+
+func (l *LineChart) syncTitle() {
+	if l.titleLabel == nil {
+		return
+	}
+	if l.Title != "" {
+		l.titleLabel.SetText(l.Title)
+		l.titleLabel.Show()
+	} else {
+		l.titleLabel.Hide()
+	}
 }

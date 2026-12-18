@@ -37,7 +37,7 @@ func GroupedLineChart() *fyne.Container {
 		},
 	}
 
-	lineChart := fynecharts.NewLineChart(600, 350, nil)
+	lineChart := fynecharts.NewLineChart("Grouped Line Chart", 600, 350, nil)
 	lineChart.UpdateSeries(series)
 
 	return container.NewGridWithColumns(1,

@@ -20,6 +20,8 @@ type GroupDataPoint struct {
 }
 
 func (b *BarChart) UpdateGroupedData(groups []BarGroup) {
+	b.syncTitle()
+
 	b.innerContainer.Objects = nil
 
 	var maxValue int64

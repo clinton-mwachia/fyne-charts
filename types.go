@@ -17,12 +17,15 @@ type BarPoint struct {
 
 type BarChart struct {
 	widget.BaseWidget
+
+	Title          string
 	MaxHeight      float32
 	BarWidth       float32
 	Spacing        float32
 	ValueFormatter ValueFormatter
 
 	container      *fyne.Container
+	titleLabel     *widget.Label
 	innerContainer *fyne.Container
 }
 
@@ -43,6 +46,7 @@ type LineSeries struct {
 type LineChart struct {
 	widget.BaseWidget
 
+	Title          string
 	Width          float32
 	Height         float32
 	LineColor      color.Color
@@ -50,8 +54,9 @@ type LineChart struct {
 	Padding        float32
 	ValueFormatter ValueFormatter
 
-	container *fyne.Container
-	content   *fyne.Container
+	container  *fyne.Container
+	titleLabel *widget.Label
+	content    *fyne.Container
 }
 
 // BarGroup represents a named category containing multiple grouped bars.
@@ -72,11 +77,13 @@ type PieSlice struct {
 type PieChart struct {
 	widget.BaseWidget
 
+	Title          string
 	Diameter       float32
 	ShowPercent    bool
 	ValueFormatter ValueFormatter
 
-	container *fyne.Container
-	pieHolder *fyne.Container
-	legendBox *fyne.Container
+	titleLabel *widget.Label
+	container  *fyne.Container
+	pieHolder  *fyne.Container
+	legendBox  *fyne.Container
 }
