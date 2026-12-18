@@ -1,194 +1,232 @@
-📊 Fyne Charts Library
+# 📊 Fyne Charts Library
 
-A lightweight collection of reusable chart widgets built with Go and the Fyne UI toolkit.
+A lightweight collection of reusable chart widgets built with **Go** and the **Fyne UI toolkit**.  
 This library provides native chart components for desktop and cross-platform applications, focused on simplicity, theme awareness, and easy integration.
 
-✨ Features
+## ✨ Features
 
-• ✅ Built with Go + Fyne.
+- ✅ Built with **Go + Fyne**.
+- 📦 Plug-and-play chart components—embed directly into any Fyne layout or window
+- 🎨 Automatic distinct color palettes, theme-aware axes, and custom `ValueFormatter` hooks
+- 📊 Multiple chart types with deterministic ordered data slices
+- 🧱 Clean, idiomatic Go library architecture
+- 💻 Desktop-first & offline-friendly
 
-• 📦 Plug-and-play chart components.
+---
 
-• 🎨 Automatic distinct color palettes, theme-aware axes, and custom ValueFormatter hooks.
+## 📈 Available Charts
 
-• 📊 Multiple chart types with deterministic ordered data slices.
+- ✔ **Bar Chart** (`NewBarChart` + `BarPoint`)
+- ✔ **Grouped Bar Chart** (`NewBarChart` + `BarGroup`)
+- ✔ **Line Chart** (`NewLineChart` + `LinePoint`)
+- ✔ **Grouped Line Chart** (`NewLineChart` + `LineSeries`)
+- ✔ **Pie Chart** (`NewPieChart` + `PieSlice`)
 
-• 🧱 Clean, idiomatic Go library architecture.
+> More chart types will be added progressively.
 
-• 💻 Desktop-first & offline-friendly
+---
 
-📈 Available Charts
+## 📂 Project Structure
 
-• ✔ Bar Chart.
+```text
+fyne-charts/
+├── go.mod
+├── go.sum
+├── LICENSE
+├── README.md
+├── types.go                 # Public structs & ValueFormatter
+├── barchart.go              # Single-series BarChart widget
+├── grouped_barchart.go      # Multi-series Grouped BarChart support
+├── linechart.go             # Single-series LineChart widget
+├── grouped_linechart.go     # Multi-series Grouped LineChart with legend
+├── piechart.go              # Proportional PieChart widget with legend
+├── charts_test.go           # Headless Fyne widget tests
+├── internal/
+│   └── helpers/             # Private color generation & number formatting
+└── examples/                # Interactive tabbed showcase app
+```
 
-• ✔ Grouped Bar Chart.
+---
 
-• ✔ Line Chart.
-
-• ✔ Grouped Line Chart.
-
-More chart types will be added progressively.
-
-📂 Project Structure
-
-🚀 Installation
+## 🚀 Installation
 
 ```bash
 go get github.com/clinton-mwachia/fyne-charts
 ```
 
-🛠 Usage Examples
+---
 
-Bar Chart
+## 🛠 Usage Examples
 
-```bash
-go
+### Bar Chart
+
+```go
 package main
 
 import (
-"image/color"
+	"image/color"
 
-    "fyne.io/fyne/v2/app"
-    fynecharts "github.com/clinton-mwachia/fyne-charts"
-
+	"fyne.io/fyne/v2/app"
+	fynecharts "github.com/clinton-mwachia/fyne-charts"
 )
 
 func main() {
-myApp := app.New()
-myWindow := myApp.NewWindow("Bar Chart")
+	myApp := app.New()
+	myWindow := myApp.NewWindow("Bar Chart")
 
-    data := []fynecharts.BarPoint{
-    	{Label: "Math", Count: 40, Color: color.RGBA{255, 0, 0, 255}},
-    	{Label: "English", Count: 25, Color: color.RGBA{0, 255, 0, 255}},
-    	{Label: "Science", Count: 35, Color: color.RGBA{0, 0, 255, 255}},
-    }
+	data := []fynecharts.BarPoint{
+		{Label: "Math", Count: 40, Color: color.RGBA{255, 0, 0, 255}},
+		{Label: "English", Count: 25, Color: color.RGBA{0, 255, 0, 255}},
+		{Label: "Science", Count: 35, Color: color.RGBA{0, 0, 255, 255}},
+	}
 
-    chart := fynecharts.NewBarChart(200, 40, 10)
-    chart.UpdateData(data)
+	chart := fynecharts.NewBarChart("Subjects", 200, 40, 10)
+	chart.UpdateData(data)
 
-    myWindow.SetContent(chart)
-    myWindow.ShowAndRun()
-
+	myWindow.SetContent(chart)
+	myWindow.ShowAndRun()
 }
 ```
 
-Grouped Line Chart
+### Grouped Line Chart
 
-```bash
+```go
 series := []fynecharts.LineSeries{
-    {
-        Name: "Math",
-        Color: color.RGBA{255, 99, 71, 255},
-        Points: []fynecharts.LinePoint{
-            {Value: 10, Label: "Jan"},
-            {Value: 30, Label: "Feb"},
-            {Value: 50, Label: "Apr"},
-        },
-    },
-{
-    Name: "Science",
-    Color: color.RGBA{34, 139, 34, 255},
-    Points: []fynecharts.LinePoint{
-            {Value: 20, Label: "Jan"},
-            {Value: 60, Label: "Feb"},
-            {Value: 90, Label: "Apr"},
-        },
-    },
+	{
+		Name:  "Math",
+		Color: color.RGBA{255, 99, 71, 255},
+		Points: []fynecharts.LinePoint{
+			{Value: 10, Label: "Jan"},
+			{Value: 30, Label: "Feb"},
+			{Value: 50, Label: "Apr"},
+		},
+	},
+	{
+		Name:  "Science",
+		Color: color.RGBA{34, 139, 34, 255},
+		Points: []fynecharts.LinePoint{
+			{Value: 20, Label: "Jan"},
+			{Value: 60, Label: "Feb"},
+			{Value: 90, Label: "Apr"},
+		},
+	},
 }
-}
-lineChart := fynecharts.NewLineChart(600, 350, nil)
+
+lineChart := fynecharts.NewLineChart("Performance Trend", 600, 350, nil)
 lineChart.UpdateSeries(series)
 myWindow.SetContent(lineChart)
 ```
 
-🎨 Customization
+### Pie Chart
+
+```go
+slices := []fynecharts.PieSlice{
+	{Label: "Rent", Value: 450},
+	{Label: "Food", Value: 250},
+	{Label: "Transport", Value: 120},
+	{Label: "Savings", Value: 180},
+}
+
+pieChart := fynecharts.NewPieChart("Monthly Expenses", 240)
+pieChart.UpdateData(slices)
+myWindow.SetContent(pieChart)
+```
+
+---
+
+## 🎨 Customization
 
 Each chart supports:
 
-• Dimensions & spacing: Max height, bar width, chart width/height, padding, and point size.
+- **Titles:** Pass a title string to any constructor, or pass `""` to hide the header.
+- **Dimensions & spacing:** Max height, bar width, chart width/height, diameter, padding, and point size.
+- **Automatic or custom colors:** Leave `Color` as `nil` for built-in distinct colors, or supply your own `color.Color`.
+- **Custom value formatting:** Attach a `ValueFormatter` function to format numbers (e.g., currency or percentages).
+- **Dynamic updates:** Call `.UpdateData(...)`, `.UpdateGroupedData(...)`, or `.UpdateSeries(...)` anytime to redraw live data.
 
-• Automatic or custom colors: Leave Color as nil for built-in distinct colors, or supply your own color.Color
-
-• Custom value formatting: Attach a ValueFormatter function to format numbers (e.g., currency or percentages)
-
-• Dynamic updates: Call .UpdateData(...) or .UpdateSeries(...) anytime to redraw live data
-
-```bash
+```go
 chart := fynecharts.NewBarChart(
-300, // max height
-50, // bar width
-15, // spacing
+	"Revenue", // title
+	300,       // max height
+	50,        // bar width
+	15,        // spacing
 )
 
 chart.ValueFormatter = func(val float64) string {
-return fmt.Sprintf("$%.0f", val)
+	return fmt.Sprintf("\$%.0f", val)
 }
 ```
 
-🧠 Design Goals
+---
 
-• Minimal dependencies (only standard library + Fyne v2).
+## 🧠 Design Goals
 
-• No external chart libraries.
+- Minimal dependencies (only standard library + Fyne v2)
+- No external chart libraries
+- Native `fyne.Widget` compatibility for effortless dashboard embedding
+- Theme-aware rendering (Light & Dark mode support)
+- Simple, predictable API for Go developers
 
-• Native fyne.Widget compatibility for effortless dashboard embedding.
+---
 
-• Theme-aware rendering (Light & Dark mode support).
+## 🧪 Examples
 
-• Simple, predictable API for Go developers
-
-🧪 Examples
-
-Run the interactive showcase app containing all four chart types:
+Run the interactive showcase app containing all five chart types:
 
 ```bash
 go run ./examples
 ```
 
-🧪 Tests
+---
 
-Run the tests with
+## 🧪 Tests
+
+Run the headless widget tests:
 
 ```bash
-go test
+go test -v ./...
 ```
 
-Set Tags
+---
 
-Run the tests with
+## 🏷️ Release & Versioning
+
+Tag a semantic version release to publish updates for `go get` and `pkg.go.dev`:
 
 ```bash
 git add .
-git commit -m "Release v0.1.0: refactor into root fynecharts library"
-git tag v0.1.0
+git commit -m "Release v0.2.0: add PieChart and chart titles"
+git tag v0.2.0
 git push origin main --tags
 ```
 
-🤝 Contributing
+---
 
-Contributions are welcome!
-You can help by:
+## 🤝 Contributing
 
-• Adding new chart types (e.g., Pie, Donut, Area charts).
+Contributions are welcome! You can help by:
 
-• Improving layout responsiveness.
+- Adding new chart types (e.g., Donut, Area, Scatter charts)
+- Improving layout responsiveness
+- Writing headless Fyne widget tests
+- Improving documentation and examples
 
-• Writing headless Fyne widget tests.
-
-• Improving documentation and examples
-
-Steps:
+### Steps:
 
 1. Fork the repo
 2. Create a new branch
 3. Make your changes
 4. Submit a pull request
 
-📜 License
+---
+
+## 📜 License
 
 MIT License – free to use in personal and commercial projects.
 
-👨‍💻 Author
+---
 
-Developed by **Clinton Moshe**
+## 👨‍💻 Author
+
+Developed by **Clinton Moshe**  
 Built with ❤️ using Go and Fyne
