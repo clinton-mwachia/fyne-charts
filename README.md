@@ -17,6 +17,10 @@ This library provides native chart components for desktop and cross-platform app
 | :--------------------------------: | :------------------------------------: |
 | ![Pie Chart](assets/pie-chart.png) | ![Donut Chart](assets/donut-chart.png) |
 
+|                     Horizontal Bar Chart                      |
+| :-----------------------------------------------------------: |
+| ![Horizontal Bar Chart Chart](assets/horizontal-barchart.png) |
+
 ## ✨ Features
 
 - ✅ Built with **Go + Fyne**.

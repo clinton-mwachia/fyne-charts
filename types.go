@@ -102,3 +102,18 @@ type DonutChart struct {
 	pieHolder  *fyne.Container
 	legendBox  *fyne.Container
 }
+
+// horizontal bar chart
+type HorizontalBarChart struct {
+	widget.BaseWidget
+
+	Title          string
+	MaxWidth       float32
+	BarHeight      float32
+	LabelWidth     float32
+	ValueFormatter ValueFormatter
+
+	container     *fyne.Container
+	titleLabel    *widget.Label
+	rowsContainer *fyne.Container
+}
