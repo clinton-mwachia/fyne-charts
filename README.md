@@ -151,6 +151,47 @@ pieChart.UpdateData(slices)
 myWindow.SetContent(pieChart)
 ```
 
+### Horizontal Bar Chart
+
+```go
+departments := []fynecharts.BarPoint{
+		{Label: "Software Engineering", Count: 420},
+		{Label: "Product Design", Count: 280},
+		{Label: "Customer Support", Count: 350},
+		{Label: "Sales & Marketing", Count: 310},
+		{Label: "Quality Assurance", Count: 190},
+	}
+
+	// with values
+	hChart := fynecharts.NewHorizontalBarChart("Department Headcount", 260, 24)
+	hChart.LabelWidth = 150
+	hChart.ValueFormatter = func(v float64) string {
+		return fmt.Sprintf("%.0f", v)
+	}
+	hChart.UpdateData(departments)
+```
+
+### Horizontal Bar Chart (percentage)
+
+```go
+departments := []fynecharts.BarPoint{
+		{Label: "Software Engineering", Count: 420},
+		{Label: "Product Design", Count: 280},
+		{Label: "Customer Support", Count: 350},
+		{Label: "Sales & Marketing", Count: 310},
+		{Label: "Quality Assurance", Count: 190},
+	}
+
+	// with values
+	hChart := fynecharts.NewHorizontalBarChart("Department Headcount", 260, 24)
+	hChart.LabelWidth = 150
+	hChart.ValueFormatter = func(v float64) string {
+		return fmt.Sprintf("%.0f", v)
+	}
+	hChart2.ShowPercent = true // add this
+	hChart.UpdateData(departments)
+```
+
 ---
 
 ## 🎨 Customization
