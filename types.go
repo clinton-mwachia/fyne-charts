@@ -59,3 +59,24 @@ type BarGroup struct {
 	Category string
 	Bars     []BarPoint
 }
+
+// pie chart
+// PieSlice represents a single wedge in a PieChart.
+type PieSlice struct {
+	Label string
+	Value float64
+	Color color.Color
+}
+
+// PieChart renders a proportional pie chart with a legend as a Fyne widget.
+type PieChart struct {
+	widget.BaseWidget
+
+	Diameter       float32
+	ShowPercent    bool
+	ValueFormatter ValueFormatter
+
+	container *fyne.Container
+	pieHolder *fyne.Container
+	legendBox *fyne.Container
+}
