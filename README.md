@@ -21,6 +21,10 @@ This library provides native chart components for desktop and cross-platform app
 | :-----------------------------------------------------------: | :------------------------------------------------------------------------: |
 | ![Horizontal Bar Chart Chart](assets/horizontal-barchart.png) | ![Percentage Horizontal Chart ](assets/percentage-horizontal-barchart.png) |
 
+|               Scatter Plot               |              Donut Chart               |
+| :--------------------------------------: | :------------------------------------: |
+| ![Scatter Plot](assets/scatter-plot.png) | ![Donut Chart](assets/donut-chart.png) |
+
 ## ✨ Features
 
 - ✅ Built with **Go + Fyne**.
