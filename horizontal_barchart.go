@@ -1,6 +1,7 @@
 package fynecharts
 
 import (
+	"fmt"
 	"image/color"
 
 	"github.com/clinton-mwachia/fyne-charts/internal/helpers"
@@ -65,13 +66,20 @@ func (h *HorizontalBarChart) UpdateData(data []BarPoint) {
 	}
 
 	var maxCount int64
+	var totalCount int64
 	for _, item := range data {
 		if item.Count > maxCount {
 			maxCount = item.Count
 		}
+		if item.Count > 0 {
+			totalCount += item.Count
+		}
 	}
 	if maxCount == 0 {
 		maxCount = 1
+	}
+	if totalCount == 0 {
+		totalCount = 1
 	}
 
 	autoColors := helpers.GenerateDistinctColors(len(data))
@@ -79,7 +87,7 @@ func (h *HorizontalBarChart) UpdateData(data []BarPoint) {
 	for i, item := range data {
 		barW := h.MaxWidth * (float32(item.Count) / float32(maxCount))
 		if item.Count > 0 && barW < 4 {
-			barW = 4 // Keep tiny non-zero values visible
+			barW = 4
 		}
 
 		col := item.Color
@@ -97,12 +105,24 @@ func (h *HorizontalBarChart) UpdateData(data []BarPoint) {
 		trailingSpacer := canvas.NewRectangle(color.Transparent)
 		trailingSpacer.SetMinSize(fyne.NewSize(h.MaxWidth-barW, h.BarHeight))
 
-		labelStr := helpers.FormatValue(item.Count)
-		if h.ValueFormatter != nil {
-			labelStr = h.ValueFormatter(float64(item.Count))
+		var labelStr string
+		if h.ShowPercent {
+			pct := (float64(item.Count) / float64(totalCount)) * 100
+			if h.ValueFormatter != nil {
+				labelStr = h.ValueFormatter(pct)
+			} else {
+				labelStr = fmt.Sprintf("%.1f%%", pct)
+			}
+		} else {
+			if h.ValueFormatter != nil {
+				labelStr = h.ValueFormatter(float64(item.Count))
+			} else {
+				labelStr = helpers.FormatValue(item.Count)
+			}
 		}
 
 		valueLabel := widget.NewLabel(labelStr)
+		// ... rest of row layout remains the same
 
 		catLabel := widget.NewLabelWithStyle(item.Label, fyne.TextAlignTrailing, fyne.TextStyle{})
 		fixedLabel := container.NewGridWrap(fyne.NewSize(h.LabelWidth, h.BarHeight), catLabel)

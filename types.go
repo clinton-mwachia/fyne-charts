@@ -111,6 +111,7 @@ type HorizontalBarChart struct {
 	MaxWidth       float32
 	BarHeight      float32
 	LabelWidth     float32
+	ShowPercent    bool
 	ValueFormatter ValueFormatter
 
 	container     *fyne.Container

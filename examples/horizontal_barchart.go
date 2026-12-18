@@ -18,6 +18,7 @@ func HorizontalBarChart() *fyne.Container {
 		{Label: "Quality Assurance", Count: 190},
 	}
 
+	// with values
 	hChart := fynecharts.NewHorizontalBarChart("Department Headcount", 260, 24)
 	hChart.LabelWidth = 150
 	hChart.ValueFormatter = func(v float64) string {
@@ -25,7 +26,17 @@ func HorizontalBarChart() *fyne.Container {
 	}
 	hChart.UpdateData(departments)
 
+	// with percentage
+	hChart2 := fynecharts.NewHorizontalBarChart("Department Headcount (%)", 260, 24)
+	hChart2.LabelWidth = 150
+	hChart2.ValueFormatter = func(v float64) string {
+		return fmt.Sprintf("%.0f", v)
+	}
+	hChart2.ShowPercent = true
+	hChart2.UpdateData(departments)
+
 	return container.NewGridWithColumns(2,
 		widget.NewCard("Horizontal Bar Chart", "Ideal for long category labels", hChart),
+		widget.NewCard("Horizontal Bar Chart (%)", "Display percentages", hChart2),
 	)
 }
