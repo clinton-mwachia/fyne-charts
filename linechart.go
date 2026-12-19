@@ -158,31 +158,3 @@ func (l *LineChart) syncTitle() {
 		l.titleLabel.Hide()
 	}
 }
-
-// scatter plot
-
-// ScatterPoint represents a single (X, Y) coordinate in a ScatterChart.
-type ScatterPoint struct {
-	X     float64
-	Y     float64
-	Label string      // Optional point label displayed above the marker
-	Color color.Color // Optional; auto-assigned if nil
-}
-
-// ScatterChart renders an (X, Y) scatter plot as a native Fyne widget.
-type ScatterChart struct {
-	widget.BaseWidget
-
-	Title           string
-	Width           float32
-	Height          float32
-	PointSize       float32
-	Padding         float32
-	ShowPointLabels bool
-	XFormatter      ValueFormatter
-	YFormatter      ValueFormatter
-
-	container  *fyne.Container
-	titleLabel *widget.Label
-	content    *fyne.Container
-}

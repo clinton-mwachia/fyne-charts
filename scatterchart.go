@@ -12,6 +12,7 @@ import (
 	"github.com/clinton-mwachia/fyne-charts/internal/helpers"
 )
 
+// NewScatterChart creates and initializes a new ScatterChart widget.
 func NewScatterChart(title string, width, height float32) *ScatterChart {
 	if width <= 0 {
 		width = 500
@@ -35,21 +36,22 @@ func NewScatterChart(title string, width, height float32) *ScatterChart {
 	main := container.NewStack(bg, container.NewPadded(body))
 
 	s := &ScatterChart{
-		Title:           title,
-		Width:           width,
-		Height:          height,
-		PointSize:       8,
-		Padding:         45,
-		ShowPointLabels: true,
-		container:       main,
-		titleLabel:      titleLabel,
-		content:         content,
+		Title:              title,
+		Width:              width,
+		Height:             height,
+		PointSize:          8,
+		Padding:            50,
+		ShowPointLabels:    true,
+		ShowConnectingLine: false,
+		container:          main,
+		titleLabel:         titleLabel,
+		content:            content,
 	}
 	s.ExtendBaseWidget(s)
 	return s
 }
 
-// UpdateData plots all (X, Y) points and scales both axes dynamically.
+// UpdateData plots all (X, Y) points, optional connecting lines, and axis labels.
 func (s *ScatterChart) UpdateData(points []ScatterPoint) {
 	s.content.Objects = nil
 
@@ -68,7 +70,6 @@ func (s *ScatterChart) UpdateData(points []ScatterPoint) {
 		return
 	}
 
-	// Determine min and max bounds for X and Y
 	minX, maxX := points[0].X, points[0].X
 	minY, maxY := points[0].Y, points[0].Y
 	for _, p := range points[1:] {
@@ -86,7 +87,6 @@ func (s *ScatterChart) UpdateData(points []ScatterPoint) {
 		}
 	}
 
-	// Anchor axes at 0 when all values are non-negative
 	if minX > 0 {
 		minX = 0
 	}
@@ -121,15 +121,37 @@ func (s *ScatterChart) UpdateData(points []ScatterPoint) {
 	xAxis.StrokeWidth = 2
 	s.content.Add(xAxis)
 
-	autoColors := helpers.GenerateDistinctColors(len(points))
-
-	// Plot scatter markers
+	// Precompute screen positions
+	coords := make([]fyne.Position, len(points))
 	for i, p := range points {
 		normX := (p.X - minX) / rangeX
 		normY := (p.Y - minY) / rangeY
+		coords[i] = fyne.NewPos(
+			s.Padding+float32(normX)*plotW,
+			s.Height-s.Padding-float32(normY)*plotH,
+		)
+	}
 
-		px := s.Padding + float32(normX)*plotW
-		py := s.Height - s.Padding - float32(normY)*plotH
+	// Optional connecting lines
+	if s.ShowConnectingLine && len(coords) > 1 {
+		lineCol := s.LineColor
+		if lineCol == nil {
+			lineCol = theme.Color(theme.ColorNamePrimary)
+		}
+		for i := 1; i < len(coords); i++ {
+			seg := canvas.NewLine(lineCol)
+			seg.StrokeWidth = 2
+			seg.Position1 = coords[i-1]
+			seg.Position2 = coords[i]
+			s.content.Add(seg)
+		}
+	}
+
+	autoColors := helpers.GenerateDistinctColors(len(points))
+
+	// Plot markers and point labels
+	for i, p := range points {
+		pos := coords[i]
 
 		col := p.Color
 		if col == nil {
@@ -142,19 +164,19 @@ func (s *ScatterChart) UpdateData(points []ScatterPoint) {
 
 		dot := canvas.NewCircle(col)
 		dot.Resize(fyne.NewSize(s.PointSize, s.PointSize))
-		dot.Move(fyne.NewPos(px-s.PointSize/2, py-s.PointSize/2))
+		dot.Move(fyne.NewPos(pos.X-s.PointSize/2, pos.Y-s.PointSize/2))
 		s.content.Add(dot)
 
 		if s.ShowPointLabels && p.Label != "" {
 			lbl := canvas.NewText(p.Label, axisColor)
 			lbl.TextSize = 10
 			lSize := lbl.MinSize()
-			lbl.Move(fyne.NewPos(px-lSize.Width/2, py-s.PointSize/2-lSize.Height-2))
+			lbl.Move(fyne.NewPos(pos.X-lSize.Width/2, pos.Y-s.PointSize/2-lSize.Height-2))
 			s.content.Add(lbl)
 		}
 	}
 
-	// Axis boundary tick labels
+	// Boundary tick labels
 	formatX := func(v float64) string {
 		if s.XFormatter != nil {
 			return s.XFormatter(v)
@@ -183,6 +205,27 @@ func (s *ScatterChart) UpdateData(points []ScatterPoint) {
 	maxXLbl := widget.NewLabel(formatX(maxX))
 	maxXLbl.Move(fyne.NewPos(s.Width-s.Padding-15, s.Height-s.Padding+5))
 	s.content.Add(maxXLbl)
+
+	// Custom X Axis Title (centered below the X axis)
+	if s.XLabel != "" {
+		xTitle := canvas.NewText(s.XLabel, axisColor)
+		xTitle.TextSize = 11
+		xTitle.TextStyle = fyne.TextStyle{Bold: true}
+		xSize := xTitle.MinSize()
+		centerX := s.Padding + plotW/2
+		xTitle.Move(fyne.NewPos(centerX-xSize.Width/2, s.Height-xSize.Height-4))
+		s.content.Add(xTitle)
+	}
+
+	// Custom Y Axis Title (placed neatly above the top of the Y axis)
+	if s.YLabel != "" {
+		yTitle := canvas.NewText(s.YLabel, axisColor)
+		yTitle.TextSize = 11
+		yTitle.TextStyle = fyne.TextStyle{Bold: true}
+		ySize := yTitle.MinSize()
+		yTitle.Move(fyne.NewPos(4, s.Padding-ySize.Height-16))
+		s.content.Add(yTitle)
+	}
 
 	s.content.Refresh()
 	s.Refresh()

@@ -118,3 +118,33 @@ type HorizontalBarChart struct {
 	titleLabel    *widget.Label
 	rowsContainer *fyne.Container
 }
+
+// ScatterPoint represents a single (X, Y) coordinate in a ScatterChart.
+type ScatterPoint struct {
+	X     float64
+	Y     float64
+	Label string      // Optional point label displayed above the marker
+	Color color.Color // Optional; auto-assigned if nil
+}
+
+// ScatterChart renders an (X, Y) scatter plot as a native Fyne widget.
+type ScatterChart struct {
+	widget.BaseWidget
+
+	Title              string
+	Width              float32
+	XLabel             string
+	YLabel             string
+	Height             float32
+	PointSize          float32
+	Padding            float32
+	ShowPointLabels    bool
+	ShowConnectingLine bool // When true, connects points with line segments
+	LineColor          color.Color
+	XFormatter         ValueFormatter
+	YFormatter         ValueFormatter
+
+	container  *fyne.Container
+	titleLabel *widget.Label
+	content    *fyne.Container
+}

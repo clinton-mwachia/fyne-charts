@@ -21,9 +21,9 @@ This library provides native chart components for desktop and cross-platform app
 | :-----------------------------------------------------------: | :------------------------------------------------------------------------: |
 | ![Horizontal Bar Chart Chart](assets/horizontal-barchart.png) | ![Percentage Horizontal Chart ](assets/percentage-horizontal-barchart.png) |
 
-|               Scatter Plot               |              Donut Chart               |
-| :--------------------------------------: | :------------------------------------: |
-| ![Scatter Plot](assets/scatter-plot.png) | ![Donut Chart](assets/donut-chart.png) |
+|            Basic Scatter Plot            |                    Connected Sactter Plot                     |
+| :--------------------------------------: | :-----------------------------------------------------------: |
+| ![Scatter Plot](assets/scatter-plot.png) | ![Connected Sactter Plot ](assets/connected-scatter-plot.png) |
 
 ## ✨ Features
 
