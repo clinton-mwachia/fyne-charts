@@ -22,6 +22,7 @@ type BarChart struct {
 	Title          string
 	XLabel         string
 	YLabel         string
+	RotateXLabels  bool
 	MaxHeight      float32
 	BarWidth       float32
 	Spacing        float32

@@ -19,6 +19,8 @@ func BarChart() *fyne.Container {
 		{Category: "English", Count: 30},
 		{Category: "Science", Count: 40},
 		{Category: "Physics", Count: 60},
+		{Category: "Chemistry", Count: 60},
+		{Category: "Agriculture", Count: 200},
 	}
 
 	var subjects []fynecharts.BarPoint

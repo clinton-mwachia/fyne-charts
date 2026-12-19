@@ -11,6 +11,7 @@ import (
 	"github.com/clinton-mwachia/fyne-charts/internal/helpers"
 )
 
+// UpdateGroupedData renders grouped bars and auto-rotates X category labels if they overlap.
 func (b *BarChart) UpdateGroupedData(groups []BarGroup) {
 	b.innerContainer.Objects = nil
 	b.xLabelsRow.Objects = nil
@@ -34,7 +35,12 @@ func (b *BarChart) UpdateGroupedData(groups []BarGroup) {
 	b.syncLabels(maxValue)
 	autoColors := helpers.GenerateDistinctColors(maxSeries)
 
-	for _, group := range groups {
+	// Pre-build bar groups to measure each group's actual width before rendering X labels
+	builtGroups := make([]*fyne.Container, len(groups))
+	groupWidths := make([]float32, len(groups))
+	shouldRotateX := b.RotateXLabels
+
+	for gIdx, group := range groups {
 		groupBars := container.NewHBox()
 
 		for i, value := range group.Bars {
@@ -72,17 +78,36 @@ func (b *BarChart) UpdateGroupedData(groups []BarGroup) {
 			groupBars.Add(barCol)
 		}
 
-		// Bars sit directly on top of the X-axis line
-		b.innerContainer.Add(container.NewPadded(groupBars))
-
-		// Category label sits underneath the X-axis line centered under the group's width
-		groupWidth := groupBars.MinSize().Width
-		if groupWidth < b.BarWidth {
-			groupWidth = b.BarWidth
+		gWidth := groupBars.MinSize().Width
+		if gWidth < b.BarWidth {
+			gWidth = b.BarWidth
 		}
-		categoryLabel := widget.NewLabelWithStyle(group.Category, fyne.TextAlignCenter, fyne.TextStyle{})
-		catSlot := container.NewGridWrap(fyne.NewSize(groupWidth, categoryLabel.MinSize().Height), categoryLabel)
-		b.xLabelsRow.Add(container.NewPadded(catSlot))
+		builtGroups[gIdx] = groupBars
+		groupWidths[gIdx] = gWidth
+
+		if !shouldRotateX {
+			probe := widget.NewLabel(group.Category)
+			if probe.MinSize().Width > gWidth+theme.Padding() {
+				shouldRotateX = true
+			}
+		}
+	}
+
+	fgCol := theme.Color(theme.ColorNameForeground)
+
+	for gIdx, group := range groups {
+		b.innerContainer.Add(container.NewPadded(builtGroups[gIdx]))
+
+		gWidth := groupWidths[gIdx]
+		if shouldRotateX {
+			rotImg := renderRotatedText(group.Category, -45, fgCol)
+			catSlot := container.NewGridWrap(fyne.NewSize(gWidth, rotImg.MinSize().Height), container.NewCenter(rotImg))
+			b.xLabelsRow.Add(container.NewPadded(catSlot))
+		} else {
+			categoryLabel := widget.NewLabelWithStyle(group.Category, fyne.TextAlignCenter, fyne.TextStyle{})
+			catSlot := container.NewGridWrap(fyne.NewSize(gWidth, categoryLabel.MinSize().Height), categoryLabel)
+			b.xLabelsRow.Add(container.NewPadded(catSlot))
+		}
 	}
 
 	b.innerContainer.Refresh()

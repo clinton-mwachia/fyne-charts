@@ -44,6 +44,7 @@ This library provides native chart components for desktop and cross-platform app
 - ✔ **Grouped Line Chart**
 - ✔ **Pie Chart**
 - ✔ **Donut Chart**
+- ✔ **Scatter Plot**
 
 > More chart types will be added progressively.
 
@@ -80,6 +81,14 @@ go get github.com/clinton-mwachia/fyne-charts
 ---
 
 ## 🛠 Usage Examples
+
+You can find all examples in the [examples/](https://github.com/clinton-mwachia/fyne-charts/tree/main/examples) directory.
+
+Run the interactive showcase app containing all chart types:
+
+```bash
+go run ./examples
+```
 
 ### Bar Chart
 
