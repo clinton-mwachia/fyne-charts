@@ -103,8 +103,10 @@ func main() {
 		{Label: "Science", Count: 35, Color: color.RGBA{0, 0, 255, 255}},
 	}
 
-	chart := fynecharts.NewBarChart("Subjects", 200, 40, 10)
-	chart.UpdateData(data)
+	barChart := fynecharts.NewBarChart("Bar Chart", 200, 40, 10)
+	barChart.XLabel = "Quarter"
+	barChart.YLabel = "Revenue (KES)"
+	barChart.UpdateData(subjects)
 
 	myWindow.SetContent(chart)
 	myWindow.ShowAndRun()
@@ -194,6 +196,29 @@ departments := []fynecharts.BarPoint{
 	}
 	hChart2.ShowPercent = true // add this
 	hChart.UpdateData(departments)
+```
+
+### Scatter Plot
+
+```go
+points := []fynecharts.ScatterPoint{
+		{X: 2, Y: 55, Label: "Alice"},
+		{X: 4, Y: 68, Label: "Brian"},
+		{X: 5, Y: 74, Label: "Carol"},
+		{X: 7, Y: 85, Label: "David"},
+		{X: 9, Y: 94, Label: "Eve"},
+		{X: 10, Y: 90, Label: "James"},
+		{X: 10, Y: 100, Label: "Clinton"},
+	}
+
+	// basic
+	scatter := fynecharts.NewScatterChart("Study Hours vs Exam Score", 520, 340)
+	scatter.XFormatter = func(v float64) string { return fmt.Sprintf("%.0fh", v) }
+	scatter.YFormatter = func(v float64) string { return fmt.Sprintf("%.0f%%", v) }
+	scatter.XLabel = "Study Hours"
+	scatter.YLabel = "Exam Score (%)"
+	scatter2.ShowConnectingLine = true // to display the connecting line
+	scatter.UpdateData(points)
 ```
 
 ---

@@ -12,8 +12,14 @@ import (
 	"github.com/clinton-mwachia/fyne-charts/internal/helpers"
 )
 
-// NewBarChart creates a new BarChart widget.
 func NewBarChart(title string, maxHeight, barWidth, spacing float32) *BarChart {
+	if maxHeight <= 0 {
+		maxHeight = 200
+	}
+	if barWidth <= 0 {
+		barWidth = 40
+	}
+
 	mainBorder := canvas.NewRectangle(color.Transparent)
 	mainBorder.StrokeWidth = 2
 	mainBorder.StrokeColor = color.Gray{0x99}
@@ -23,8 +29,57 @@ func NewBarChart(title string, maxHeight, barWidth, spacing float32) *BarChart {
 		titleLabel.Hide()
 	}
 
+	yTitleLabel := widget.NewLabelWithStyle("", fyne.TextAlignLeading, fyne.TextStyle{Bold: true})
+	yTitleLabel.Hide()
+
+	xTitleLabel := widget.NewLabelWithStyle("", fyne.TextAlignCenter, fyne.TextStyle{Bold: true})
+	xTitleLabel.Hide()
+
+	axisColor := theme.Color(theme.ColorNameForeground)
+
+	// Offset top Y-tick down by one label height so it aligns with the top of a 100% bar
+	sampleLbl := widget.NewLabel("0")
+	topOffset := canvas.NewRectangle(color.Transparent)
+	topOffset.SetMinSize(fyne.NewSize(1, sampleLbl.MinSize().Height))
+
+	maxYTickLabel := widget.NewLabelWithStyle("0", fyne.TextAlignTrailing, fyne.TextStyle{})
+	zeroYTickLabel := widget.NewLabelWithStyle("0", fyne.TextAlignTrailing, fyne.TextStyle{})
+
+	topTickGroup := container.NewVBox(topOffset, maxYTickLabel)
+	yTickCol := container.NewBorder(topTickGroup, zeroYTickLabel, nil, nil)
+
+	yAxisLine := canvas.NewRectangle(axisColor)
+	yAxisLine.SetMinSize(fyne.NewSize(2, maxHeight+sampleLbl.MinSize().Height))
+
+	yAxisRow := container.NewHBox(yTickCol, yAxisLine)
+
+	// Bars sit above X-axis line; category labels & XLabel sit cleanly below
 	inner := container.NewHBox()
-	body := container.NewBorder(titleLabel, nil, nil, nil, container.NewCenter(inner))
+	xLabelsRow := container.NewHBox()
+
+	xAxisLine := canvas.NewRectangle(axisColor)
+	xAxisLine.SetMinSize(fyne.NewSize(10, 2))
+
+	leftSpacer := canvas.NewRectangle(color.Transparent)
+	leftSpacer.SetMinSize(fyne.NewSize(yTickCol.MinSize().Width, 1))
+
+	xSection := container.NewVBox(
+		xAxisLine,
+		xLabelsRow,
+		xTitleLabel,
+	)
+
+	yAxisHeader := container.NewHBox(yTitleLabel, layout.NewSpacer())
+	topChartRow := container.NewHBox(yAxisRow, inner)
+	bottomChartRow := container.NewBorder(nil, nil, leftSpacer, nil, xSection)
+
+	chartBlock := container.NewVBox(
+		yAxisHeader,
+		topChartRow,
+		bottomChartRow,
+	)
+
+	body := container.NewBorder(titleLabel, nil, nil, nil, container.NewCenter(chartBlock))
 	main := container.NewStack(mainBorder, container.NewPadded(body))
 
 	b := &BarChart{
@@ -34,31 +89,83 @@ func NewBarChart(title string, maxHeight, barWidth, spacing float32) *BarChart {
 		Spacing:        spacing,
 		container:      main,
 		titleLabel:     titleLabel,
+		yTitleLabel:    yTitleLabel,
+		xTitleLabel:    xTitleLabel,
+		maxYTickLabel:  maxYTickLabel,
+		yTickCol:       yTickCol,
+		leftSpacer:     leftSpacer,
 		innerContainer: inner,
+		xLabelsRow:     xLabelsRow,
 	}
 	b.ExtendBaseWidget(b)
 	return b
 }
 
+func (b *BarChart) syncLabels(maxVal int64) {
+	if b.titleLabel != nil {
+		if b.Title != "" {
+			b.titleLabel.SetText(b.Title)
+			b.titleLabel.Show()
+		} else {
+			b.titleLabel.Hide()
+		}
+	}
+	if b.yTitleLabel != nil {
+		if b.YLabel != "" {
+			b.yTitleLabel.SetText(b.YLabel)
+			b.yTitleLabel.Show()
+		} else {
+			b.yTitleLabel.Hide()
+		}
+	}
+	if b.xTitleLabel != nil {
+		if b.XLabel != "" {
+			b.xTitleLabel.SetText(b.XLabel)
+			b.xTitleLabel.Show()
+		} else {
+			b.xTitleLabel.Hide()
+		}
+	}
+	if b.maxYTickLabel != nil {
+		maxStr := helpers.FormatValue(maxVal)
+		if b.ValueFormatter != nil {
+			maxStr = b.ValueFormatter(float64(maxVal))
+		}
+		b.maxYTickLabel.SetText(maxStr)
+	}
+	if b.yTickCol != nil && b.leftSpacer != nil {
+		b.leftSpacer.SetMinSize(fyne.NewSize(b.yTickCol.MinSize().Width, 1))
+	}
+}
+
+// UpdateData refreshes the bars using an ordered slice of BarPoints.
 func (b *BarChart) UpdateData(data []BarPoint) {
-	b.syncTitle()
-
 	b.innerContainer.Objects = nil
+	b.xLabelsRow.Objects = nil
 
-	var totalCount int64
+	var maxCount int64
 	for _, v := range data {
-		totalCount += v.Count
+		if v.Count > maxCount {
+			maxCount = v.Count
+		}
 	}
-	if totalCount == 0 {
-		totalCount = 1
+	if maxCount == 0 {
+		maxCount = 1
 	}
 
-	for _, item := range data {
-		height := b.MaxHeight * (float32(item.Count) / float32(totalCount))
+	b.syncLabels(maxCount)
+	autoColors := helpers.GenerateDistinctColors(len(data))
+
+	for i, item := range data {
+		height := b.MaxHeight * (float32(item.Count) / float32(maxCount))
 
 		col := item.Color
 		if col == nil {
-			col = theme.Color(theme.ColorNamePrimary)
+			if i < len(autoColors) {
+				col = autoColors[i]
+			} else {
+				col = theme.Color(theme.ColorNamePrimary)
+			}
 		}
 
 		bar := canvas.NewRectangle(col)
@@ -75,33 +182,19 @@ func (b *BarChart) UpdateData(data []BarPoint) {
 		valueLabel := widget.NewLabel(labelStr)
 		valueLabel.Alignment = fyne.TextAlignCenter
 
-		barContainer := container.NewVBox(spacer, valueLabel, bar)
-		labelWidget := widget.NewLabel(item.Label)
+		barColumn := container.NewVBox(spacer, valueLabel, bar)
+		b.innerContainer.Add(container.NewPadded(barColumn))
 
-		barSection := container.NewVBox(
-			barContainer,
-			container.NewHBox(layout.NewSpacer(), labelWidget, layout.NewSpacer()),
-		)
-
-		b.innerContainer.Add(container.NewPadded(barSection))
+		catLabel := widget.NewLabelWithStyle(item.Label, fyne.TextAlignCenter, fyne.TextStyle{})
+		catSlot := container.NewGridWrap(fyne.NewSize(b.BarWidth, catLabel.MinSize().Height), catLabel)
+		b.xLabelsRow.Add(container.NewPadded(catSlot))
 	}
 
 	b.innerContainer.Refresh()
+	b.xLabelsRow.Refresh()
 	b.Refresh()
 }
 
 func (b *BarChart) CreateRenderer() fyne.WidgetRenderer {
 	return widget.NewSimpleRenderer(b.container)
-}
-
-func (b *BarChart) syncTitle() {
-	if b.titleLabel == nil {
-		return
-	}
-	if b.Title != "" {
-		b.titleLabel.SetText(b.Title)
-		b.titleLabel.Show()
-	} else {
-		b.titleLabel.Hide()
-	}
 }

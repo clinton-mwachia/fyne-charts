@@ -4,6 +4,7 @@ import (
 	"image/color"
 
 	"fyne.io/fyne/v2"
+	"fyne.io/fyne/v2/canvas"
 	"fyne.io/fyne/v2/widget"
 )
 
@@ -19,6 +20,8 @@ type BarChart struct {
 	widget.BaseWidget
 
 	Title          string
+	XLabel         string
+	YLabel         string
 	MaxHeight      float32
 	BarWidth       float32
 	Spacing        float32
@@ -26,7 +29,13 @@ type BarChart struct {
 
 	container      *fyne.Container
 	titleLabel     *widget.Label
+	yTitleLabel    *widget.Label
+	xTitleLabel    *widget.Label
+	maxYTickLabel  *widget.Label
+	yTickCol       *fyne.Container
+	leftSpacer     *canvas.Rectangle
 	innerContainer *fyne.Container
+	xLabelsRow     *fyne.Container
 }
 
 // LinePoint represents a single coordinate on a line series.

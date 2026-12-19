@@ -35,6 +35,8 @@ func GroupedBarChart() *fyne.Container {
 	}
 
 	barChart := fynecharts.NewBarChart("Grouped bar chart", 200, 20, 10)
+	barChart.XLabel = ""
+	barChart.YLabel = "Revenue (KES)"
 	barChart.UpdateGroupedData(groupedData)
 
 	groupedData2 := []fynecharts.BarGroup{
@@ -62,6 +64,8 @@ func GroupedBarChart() *fyne.Container {
 	}
 
 	barChart2 := fynecharts.NewBarChart("Grouped Bar Chart", 200, 20, 10)
+	barChart2.XLabel = "Quantity"
+	barChart2.YLabel = "Revenue (KES)"
 	barChart2.UpdateGroupedData(groupedData2)
 
 	return container.NewGridWithColumns(2,

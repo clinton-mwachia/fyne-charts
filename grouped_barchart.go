@@ -3,26 +3,17 @@ package fynecharts
 import (
 	"image/color"
 
-	"github.com/clinton-mwachia/fyne-charts/internal/helpers"
-
 	"fyne.io/fyne/v2"
 	"fyne.io/fyne/v2/canvas"
 	"fyne.io/fyne/v2/container"
-	"fyne.io/fyne/v2/layout"
 	"fyne.io/fyne/v2/theme"
 	"fyne.io/fyne/v2/widget"
+	"github.com/clinton-mwachia/fyne-charts/internal/helpers"
 )
 
-type GroupDataPoint struct {
-	Label string
-	Count int64
-	Color color.Color
-}
-
 func (b *BarChart) UpdateGroupedData(groups []BarGroup) {
-	b.syncTitle()
-
 	b.innerContainer.Objects = nil
+	b.xLabelsRow.Objects = nil
 
 	var maxValue int64
 	maxSeries := 0
@@ -40,6 +31,7 @@ func (b *BarChart) UpdateGroupedData(groups []BarGroup) {
 		maxValue = 1
 	}
 
+	b.syncLabels(maxValue)
 	autoColors := helpers.GenerateDistinctColors(maxSeries)
 
 	for _, group := range groups {
@@ -80,21 +72,20 @@ func (b *BarChart) UpdateGroupedData(groups []BarGroup) {
 			groupBars.Add(barCol)
 		}
 
-		categoryLabel := widget.NewLabel(group.Category)
-		categoryLabel.Alignment = fyne.TextAlignCenter
+		// Bars sit directly on top of the X-axis line
+		b.innerContainer.Add(container.NewPadded(groupBars))
 
-		groupContainer := container.NewVBox(
-			groupBars,
-			container.NewHBox(layout.NewSpacer(), categoryLabel, layout.NewSpacer()),
-		)
-
-		b.innerContainer.Add(container.NewPadded(groupContainer))
+		// Category label sits underneath the X-axis line centered under the group's width
+		groupWidth := groupBars.MinSize().Width
+		if groupWidth < b.BarWidth {
+			groupWidth = b.BarWidth
+		}
+		categoryLabel := widget.NewLabelWithStyle(group.Category, fyne.TextAlignCenter, fyne.TextStyle{})
+		catSlot := container.NewGridWrap(fyne.NewSize(groupWidth, categoryLabel.MinSize().Height), categoryLabel)
+		b.xLabelsRow.Add(container.NewPadded(catSlot))
 	}
 
 	b.innerContainer.Refresh()
+	b.xLabelsRow.Refresh()
 	b.Refresh()
-}
-
-func (b *BarChart) GroupedContainer() *fyne.Container {
-	return b.container
 }
