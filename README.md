@@ -45,6 +45,7 @@ This library provides native chart components for desktop and cross-platform app
 - ✔ **Pie Chart**
 - ✔ **Donut Chart**
 - ✔ **Scatter Plot**
+- ✔ **Area Chart**
 
 > More chart types will be added progressively.
 

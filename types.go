@@ -158,3 +158,24 @@ type ScatterChart struct {
 	titleLabel *widget.Label
 	content    *fyne.Container
 }
+
+type AreaChart struct {
+	widget.BaseWidget
+
+	Title          string
+	XLabel         string // Optional title centered below the X-axis
+	YLabel         string // Optional title placed above the Y-axis
+	Width          float32
+	Height         float32
+	LineColor      color.Color // Optional default color for single-series plots
+	FillAlpha      uint8       // Opacity (0–255) of the shaded area fill; defaults to 75
+	PointSize      float32
+	Padding        float32
+	ShowPoints     bool
+	ShowValues     bool
+	ValueFormatter ValueFormatter
+
+	container  *fyne.Container
+	titleLabel *widget.Label
+	content    *fyne.Container
+}
