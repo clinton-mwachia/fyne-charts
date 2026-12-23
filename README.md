@@ -25,6 +25,10 @@ This library provides native chart components for desktop and cross-platform app
 | :--------------------------------------: | :-----------------------------------------------------------: |
 | ![Scatter Plot](assets/scatter-plot.png) | ![Connected Sactter Plot ](assets/connected-scatter-plot.png) |
 
+|               Basic Area Plot                |                   Double Sactter Plot                    |
+| :------------------------------------------: | :------------------------------------------------------: |
+| ![Scatter Plot](assets/basic-area-chart.png) | ![Connected Sactter Plot ](assets/double-area-chart.png) |
+
 ## ✨ Features
 
 - ✅ Built with **Go + Fyne**.
