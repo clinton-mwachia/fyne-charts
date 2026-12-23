@@ -128,3 +128,23 @@ func TestDonutChartRender(t *testing.T) {
 		t.Fatalf("expected 3 legend items, got %d", len(dc.legendBox.Objects))
 	}
 }
+
+func TestAreaChartRender(t *testing.T) {
+	test.NewApp()
+
+	ac := NewAreaChart("Revenue Growth", 500, 300, nil)
+	ac.XLabel = "Month"
+	ac.YLabel = "KES"
+	ac.UpdateData([]LinePoint{
+		{Value: 100, Label: "Jan"},
+		{Value: 250, Label: "Feb"},
+		{Value: 320, Label: "Mar"},
+	})
+
+	if ac.titleLabel.Text != "Revenue Growth" || !ac.titleLabel.Visible() {
+		t.Fatalf("expected visible title 'Revenue Growth', got %q", ac.titleLabel.Text)
+	}
+	if len(ac.content.Objects) == 0 {
+		t.Fatal("expected rendered area fill, axes, and points")
+	}
+}
